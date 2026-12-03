@@ -24,8 +24,7 @@ dilanjutkan ke Part 10: Evaluasi Kuantitatif Kualitas Data.
 | `data/transaksi_bersih.csv` | Data bersih (612 baris). |
 | `data/produk_bersih.csv` | Katalog produk (13 baris). |
 | `data/pelanggan_bersih.csv` | Master pelanggan (150 baris). |
-| `data/toko.db` | SQLite, tabel `cabang` (4 baris). |
-| `data/cabang.csv` | Isi tabel `cabang`, cadangan bila `toko.db` tidak terbaca. |
+| `data/cabang.csv` | Master cabang (4 baris: TGL, SLW, BBS, ONL) — isi tabel `cabang` dari `toko.db`. |
 
 ## Yang masih kurang — tolong dilengkapi
 
