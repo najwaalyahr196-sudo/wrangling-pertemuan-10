@@ -3,7 +3,7 @@
 Notebook Pertemuan 10 (Najwa Alyah R — 25200022) yang sudah diperbaiki dan
 dilanjutkan ke Part 10: Evaluasi Kuantitatif Kualitas Data.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/najwaalyahr196-sudo/wrangling-pertemuan-10/blob/main/Pertemuan_10_DIPERBAIKI.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/najwaalyahr196-sudo/wrangling-pertemuan-10/blob/main/Pertemuan_10_BERSIH.ipynb)
 
 ## Cara pakai (untuk semua anggota kelompok)
 
@@ -17,7 +17,8 @@ dilanjutkan ke Part 10: Evaluasi Kuantitatif Kualitas Data.
 
 | File | Keterangan |
 |---|---|
-| `Pertemuan_10_DIPERBAIKI.ipynb` | Notebook utama (Bagian A–J). Sel 1–11 lama diperbaiki + Part 10. |
+| `Pertemuan_10_BERSIH.ipynb` | Notebook utama (Bagian A–J) — versi bersih, tanpa penjelasan panjang. |
+| `Pertemuan_10_DIPERBAIKI.ipynb` | Versi lengkap dengan penjelasan tiap perbaikan. |
 | `LAPORAN_PERBAIKAN.md` | Laporan perbaikan per sel + skor nyata + 4 temuan dari file asli. |
 | `data/data_transaksi_2025.csv` | Data mentah (612 baris). |
 | `data/transaksi_bersih.csv` | Data bersih (612 baris). |
