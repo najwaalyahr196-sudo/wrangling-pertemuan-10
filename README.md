@@ -19,6 +19,7 @@ dilanjutkan ke Part 10: Evaluasi Kuantitatif Kualitas Data.
 |---|---|
 | `Pertemuan_10_DIPERBAIKI.ipynb` | Notebook utama (Bagian A–J). Sel 1–11 lama diperbaiki + Part 10. |
 | `LAPORAN_PERBAIKAN.md` | Laporan perbaikan per sel + skor nyata + 4 temuan dari file asli. |
+| `data/data_transaksi_2025.csv` | Data mentah (612 baris). |
 | `data/transaksi_bersih.csv` | Data bersih (612 baris). |
 | `data/produk_bersih.csv` | Katalog produk (13 baris). |
 | `data/pelanggan_bersih.csv` | Master pelanggan (150 baris). |
@@ -27,9 +28,6 @@ dilanjutkan ke Part 10: Evaluasi Kuantitatif Kualitas Data.
 
 ## Yang masih kurang — tolong dilengkapi
 
-- **`data/data_transaksi_2025.csv` (file mentah) belum ada di repo.**
-  Tanpa file ini, perbandingan sebelum–sesudah di Bagian J.2 tidak bisa
-  dijalankan. Tambahkan file mentah dari Colab ke folder `data/`.
 - **Keputusan kelompok (lihat `LAPORAN_PERBAIKAN.md`):**
   1. Produk transaksi (7 sembako) tidak ada yang cocok dengan katalog produk
      (13 produk lain) — apakah file produknya salah?
@@ -39,6 +37,6 @@ dilanjutkan ke Part 10: Evaluasi Kuantitatif Kualitas Data.
 ## Catatan
 
 Angka contoh di PPT Part 10 (misalnya DQI sesudah 99,87) **bukan** hasil dari
-file-file ini — skor nyata dari file asli adalah **DQI sesudah 87,36**
-(lihat `LAPORAN_PERBAIKAN.md`). Jalankan notebook dan pakai angka hasil
-hitungnya, jangan salin angka PPT.
+file-file ini — skor nyata dari file asli adalah **DQI sebelum 84,59 →
+sesudah 87,36** (lihat `LAPORAN_PERBAIKAN.md`). Jalankan notebook dan pakai
+angka hasil hitungnya, jangan salin angka PPT.

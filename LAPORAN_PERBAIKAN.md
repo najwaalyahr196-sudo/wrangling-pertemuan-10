@@ -42,29 +42,42 @@ output, supaya dijalankan di Colab pada file yang sebenarnya.
 4. **Target sebagai list posisi** (`[99, 100, 99, ...]`) diganti pemetaan
    berdasarkan nama indikator, supaya tidak geser diam-diam.
 5. **`to_csv` tanpa `mkdir`** — folder tujuan dibuat dulu supaya tidak gagal.
+6. **DQI PPT salah bila ada indikator NaN.** Rumus PPT membagi dengan total
+   bobot 100 walau suatu dimensi tidak dapat dihitung, sehingga DQI
+   terhitung lebih rendah dari seharusnya. Kode baru mengeluarkan bobot
+   dimensi NaN dari penyebut (DQI sebelum 84,59 / sesudah 87,36 — bukan
+   71,90 / 74,25 seperti rumus PPT mentah).
 
-## Skor nyata — file asli yang di-upload (SESUDAH / bersih saja)
+## Skor nyata — file asli (SEBELUM vs SESUDAH)
 
 Dihitung dengan `ukur_kualitas()` yang sudah diperbaiki, pada
-`transaksi_bersih.csv` (612 baris) + `produk_bersih.csv` + `pelanggan_bersih.csv`
-+ `toko.db`. **Skor SEBELUM tidak bisa dihitung** karena file mentah
-(`data_transaksi_2025.csv`) belum di-upload — file itu masih di Colab Najwa.
+`data_transaksi_2025.csv` (mentah, 612 baris) dan `transaksi_bersih.csv`
+(612 baris) + `produk_bersih.csv` + `pelanggan_bersih.csv` + `toko.db`.
+Notebook baru sudah dijalankan pada file-file ini dan lulus tanpa error.
 
-| Dimensi | Indikator | Skor sesudah (%) | Target PPT |
-|---|---|---|---|
-| Kelengkapan | Sel kolom wajib terisi | 100,00 | 99 |
-| Validitas | Tanggal ISO tahun 2025 | 100,00 | 100 |
-| Validitas | Jumlah bulat > 0 | 96,90 | 99 |
-| Validitas | Harga berupa angka > 0 | 97,06 | 99 |
-| Konsistensi | Kode cabang baku | 84,64 | 100 |
-| Konsistensi | Metode bayar baku | Tidak dapat dihitung | 95 |
-| Keunikan | `id_trx` unik | 96,41 (590/612) | 100 |
-| Integritas | Produk ada di katalog | **0,00** | 99 |
-| Integritas | Pelanggan ada di master | 100,00 | 99 |
-| Akurasi | Harga = harga katalog | Tidak dapat dihitung | 99 |
+| Dimensi | Indikator | Sebelum (%) | Sesudah (%) | Target PPT | Status |
+|---|---|---|---|---|---|
+| Kelengkapan | Sel kolom wajib terisi | 100,00 | 100,00 | 99 | Tercapai |
+| Validitas | Tanggal ISO tahun 2025 | 100,00 | 100,00 | 100 | Tercapai |
+| Validitas | Jumlah bulat > 0 | 96,90 | 96,90 | 99 | Belum |
+| Validitas | Harga berupa angka > 0 | 97,06 | 97,06 | 99 | Belum |
+| Konsistensi | Kode cabang baku | 68,95 | 84,64 | 100 | Belum |
+| Konsistensi | Metode bayar baku | Tidak dapat dihitung | Tidak dapat dihitung | 95 | — |
+| Keunikan | `id_trx` unik | 96,41 (590/612) | 96,41 (590/612) | 100 | Belum |
+| Integritas | Produk ada di katalog | **0,00** | **0,00** | 99 | Belum |
+| Integritas | Pelanggan ada di master | 100,00 | 100,00 | 99 | Tercapai |
+| Akurasi | Harga = harga katalog | Tidak dapat dihitung | Tidak dapat dihitung | 99 | — |
 
-**DQI sesudah = 87,36** (mengeluarkan 2 indikator yang tidak dapat dihitung;
-PPT mengklaim 99,87). Jangan pakai angka PPT sebagai hasil.
+**DQI sebelum = 84,59 → sesudah = 87,36** (naik 2,77 poin; 2 indikator yang
+tidak dapat dihitung dikeluarkan dari penyebut bobot — lihat perbaikan DQI
+di bawah). PPT mengklaim DQI sesudah 99,87. Jangan pakai angka PPT sebagai hasil.
+
+**Satu-satunya perbaikan nyata: kode cabang.** Dari mentah ke bersih, hanya
+96 sel yang berubah — semuanya di kolom `cabang` (`Tgl` 62 → `TGL`,
+`Slw` 34 → `SLW`). Jumlah/harga negatif, `id_trx` duplikat, dan produk yang
+tidak ada di katalog **tidak berubah sama sekali**. Retensi baris 100%
+(612/612 — tidak ada duplikat baris penuh) dan retensi nilai 100%
+(Rp136,08 juta → Rp136,08 juta).
 
 ## 4 temuan dari file asli — ini yang harus diputuskan kelompok
 
@@ -83,10 +96,9 @@ PPT mengklaim 99,87). Jangan pakai angka PPT sebagai hasil.
    612, tanpa duplikat baris penuh). Validitas jumlah/harga ~97%, bukan 100%
    seperti klaim PPT. Retensi baris dari unik = 612/600 = **102%** — di atas
    100% justru menandakan duplikat belum dibuang.
-4. **File mentah belum ada di GitHub.** `data_transaksi_2025.csv` tidak ada
-   di antara file yang di-upload. Tanpa file itu, perbandingan
-   sebelum–sesudah (Bagian J.2) tidak bisa dijalankan. Tambahkan file itu ke
-   folder `data/` di repo.
+4. **File mentah sudah ditambahkan (2026-12-03).** `data/data_transaksi_2025.csv`
+   kini ada di repo, jadi perbandingan sebelum–sesudah di Bagian J.2 sudah
+   bisa dijalankan — hasilnya ada di tabel di atas.
 
 ## Yang berubah di notebook baru (struktur)
 
